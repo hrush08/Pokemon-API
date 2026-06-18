@@ -1,0 +1,39 @@
+const mongoose = require("mongoose");
+
+const pokemonSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  type: {
+    type: [String],
+    required: true
+  },
+  abilities: {
+    type: [String],
+    required: true
+  },
+  stats: {
+    hp: { type: Number, required: true },
+    attack: { type: Number, required: true },
+    defense: { type: Number, required: true },
+    speed: { type: Number, required: true }
+  },
+  description: {
+    type: String,
+    required: true
+  },
+  imageUrl: {
+    type: String,
+    required: false
+  },
+  captured: {
+    type: Boolean,
+    default: false
+  }
+}, {
+  timestamps: true
+});
+
+module.exports = mongoose.model("Pokemon", pokemonSchema);
